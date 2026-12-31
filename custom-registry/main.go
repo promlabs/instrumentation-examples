@@ -29,6 +29,6 @@ func main() {
 	temp.Set(42)
 
 	// Expose our custom registry over HTTP on /metrics.
-	http.Handle("/metrics", promhttp.HandlerFor(registry, promhttp.HandlerOpts{Registry: registry}))
+	http.Handle("/metrics", promhttp.InstrumentMetricHandler(registry, promhttp.HandlerFor(registry, promhttp.HandlerOpts{})))
 	log.Fatalln(http.ListenAndServe(":8080", nil))
 }
